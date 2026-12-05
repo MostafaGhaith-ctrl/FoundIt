@@ -38,7 +38,13 @@ FoundIt Campus is a web-based lost and found system for a university campus. Stu
 
 3. Import the database. In phpMyAdmin choose Import and select `foundit_campus_schema.sql`. It creates the database `foundit_campus_db` and the five tables: `users`, `items`, `claims`, `notifications`, `ai_matches`.
 
-4. Check the connection settings in `config/database.php`. The defaults are host `localhost`, user `root`, empty password, database `foundit_campus_db`.
+4. The database settings live in `config/database.php`. The copy in the repository already holds the XAMPP defaults: host `localhost`, user `root`, empty password, database `foundit_campus_db`. If your MySQL setup is different, copy the template and edit it:
+
+   ```
+   copy config\database.example.php config\database.php
+   ```
+
+   Then set `$username`, `$password` and the other values in `config/database.php`.
 
 5. Optional, for AI matching: create `D:\xampp\private\groq_secret.php` with this content:
 
@@ -50,7 +56,13 @@ FoundIt Campus is a web-based lost and found system for a university campus. Stu
 
 6. Open <http://localhost/foundit/> and register an account.
 
-7. To use the admin area, set `users.role` to `admin` for your account in phpMyAdmin. New accounts are created with the role `user`.
+7. To use the admin area, make your account an admin. Registration always creates a `user`, so promote it in phpMyAdmin (SQL tab) or the MySQL console:
+
+   ```sql
+   UPDATE users SET role = 'admin' WHERE email = 'you@example.com';
+   ```
+
+   Replace the email with the one you registered with.
 
 To check the database connection on its own, open <http://localhost/foundit/config/test_db.php>. It prints whether the connection works.
 
@@ -87,6 +99,7 @@ foundit/
 │   ├── run_matching.php       Groq API call and match storage
 │   └── test_groq.php          Small check that the Groq key works
 ├── config/
+│   ├── database.example.php   Template for the local database settings
 │   ├── database.php           MySQL connection
 │   └── test_db.php            Connection check page
 ├── docs/                      Diagrams (PDF)
