@@ -1,4 +1,3 @@
-
 <?php
 
 $GROQ_API_KEY = require 'D:/xampp/private/groq_secret.php';
