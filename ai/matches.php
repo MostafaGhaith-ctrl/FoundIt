@@ -64,7 +64,7 @@ $result = $stmt->get_result();
 
     <p>Possible matches discovered by Groq AI.</p>
 
-        <a class="back" href="/foundit/dashboard.php">
+        <a class="back" href="../dashboard.php">
           ← Back to Dashboard
         </a>
 

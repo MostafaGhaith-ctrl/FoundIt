@@ -69,7 +69,7 @@ $role = $_SESSION["role"] ?? "user";
 <div class="card">
     <h2>✨ AI Smart Matches</h2>
     <p>Discover possible matches between your lost and found reports using AI.</p>
-    <a href="/foundit/ai/matches.php">View AI Matches</a>
+    <a href="ai/matches.php">View AI Matches</a>
 </div>
 
 
