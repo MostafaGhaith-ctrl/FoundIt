@@ -10,7 +10,7 @@ FoundIt Campus is a web-based lost and found system for a university campus. Stu
 - Claim an item; the student who reported it approves or rejects the claim
 - Notifications for new claims, claim decisions and AI matches
 - AI matching of lost and found items through the Groq API
-- Admin dashboard: totals, latest reports, and a list of registered users
+- Admin dashboard: totals, latest reports, a list of registered users, and the full item list
 
 ## Technologies
 
@@ -26,13 +26,13 @@ FoundIt Campus is a web-based lost and found system for a university campus. Stu
 
 ## Running it on XAMPP
 
-1. Clone the repository into the XAMPP web root so that the folder is named `foundit`:
+1. Clone the repository into the XAMPP web root. The folder can be named anything; `foundit` is just the example used below:
 
    ```
    C:\xampp\htdocs\foundit
    ```
 
-   The admin pages link to `/foundit/...`, so the folder name matters.
+   Every link in the project is relative, so it runs from any folder name under `htdocs`.
 
 2. Start Apache and MySQL from the XAMPP control panel.
 
@@ -72,6 +72,7 @@ foundit/
 │   └── logout.php
 ├── admin/
 │   ├── index.php              Admin dashboard: totals and latest reports
+│   ├── items.php              All items, filterable by type and status
 │   └── users.php              List of registered accounts
 ├── user/
 │   ├── items.php              Browse and filter reported items
