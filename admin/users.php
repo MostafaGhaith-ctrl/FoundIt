@@ -38,7 +38,7 @@ $result = $stmt->get_result();
 
 <header>
     <h2>FoundIt Campus | Admin</h2>
-    <a href="/foundit/admin/index.php">Dashboard</a>
+    <a href="index.php">Dashboard</a>
     <a href="users.php">Manage Users</a>
     <a href="../auth/logout.php">Logout</a>
 </header>

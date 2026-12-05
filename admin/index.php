@@ -68,9 +68,9 @@ $latest_items = $conn->query(
    
 <nav>
     <a href="javascript:history.back()" class="back-btn">← Back</a>
-    <a href="/foundit/admin/index.php">Dashboard</a>
-    <a href="/foundit/admin/users.php">Manage Users</a>
-    <a href="/foundit/auth/logout.php" class="logout">Logout</a>
+    <a href="index.php">Dashboard</a>
+    <a href="users.php">Manage Users</a>
+    <a href="../auth/logout.php" class="logout">Logout</a>
     <a href="items.php">Manage Items</a>
 </nav>
 
