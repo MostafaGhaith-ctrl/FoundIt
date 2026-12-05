@@ -3,6 +3,7 @@
 .env
 .env.*
 groq_secret.php
+config/groq_secret.php
 
 # Local test files
 config/test_db.php

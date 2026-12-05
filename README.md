@@ -46,13 +46,13 @@ FoundIt Campus is a web-based lost and found system for a university campus. Stu
 
    Then set `$username`, `$password` and the other values in `config/database.php`.
 
-5. Optional, for AI matching: create `D:\xampp\private\groq_secret.php` with this content:
+5. Optional, for AI matching: create `config/groq_secret.php` inside the project with this content:
 
    ```php
    <?php return "YOUR_GROQ_API_KEY";
    ```
 
-   `ai/run_matching.php` and `ai/test_groq.php` load the key from that exact path.
+   `ai/run_matching.php` looks for that file first and falls back to `D:\xampp\private\groq_secret.php`, so either location works. Without a key the report still saves; only the AI matching step is skipped.
 
 6. Open <http://localhost/foundit/> and register an account.
 

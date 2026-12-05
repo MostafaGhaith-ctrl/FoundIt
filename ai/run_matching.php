@@ -3,11 +3,27 @@
 
 function runAIMatching($conn)
 {
-    // Load Groq API key
-    $apiKey = require "D:/xampp/private/groq_secret.php";
+    // Load the Groq API key: the copy inside the project first,
+    // then the old XAMPP location, so both setups keep working.
+    $keyPaths = [
+        __DIR__ . "/../config/groq_secret.php",
+        "D:/xampp/private/groq_secret.php"
+    ];
+
+    $apiKey = null;
+
+    foreach ($keyPaths as $keyPath) {
+        if (is_file($keyPath)) {
+            $apiKey = require $keyPath;
+            break;
+        }
+    }
 
     if (!is_string($apiKey) || trim($apiKey) === "") {
-        throw new Exception("Groq API key is missing.");
+        throw new Exception(
+            "Groq API key is missing. Create config/groq_secret.php "
+            . "that returns the key, or D:/xampp/private/groq_secret.php."
+        );
     }
 
     // Get open lost reports
