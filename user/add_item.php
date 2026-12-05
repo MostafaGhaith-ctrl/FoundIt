@@ -28,21 +28,58 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $description = trim($_POST["description"] ?? "");
     $category = trim($_POST["category"] ?? "");
     $location = trim($_POST["location"] ?? "");
-    $item_date = $_POST["item_date"] ?? "";
+    $item_date = trim($_POST["item_date"] ?? "");
     $type = $_POST["type"] ?? "lost";
 
+    // Characters when mbstring is available, bytes otherwise.
+    $text_length = function ($value) {
+        return function_exists("mb_strlen")
+            ? mb_strlen($value, "UTF-8")
+            : strlen($value);
+    };
+
+    $errors = [];
+
     if (!in_array($type, ["lost", "found"], true)) {
-        $error = "Invalid report type.";
-    } elseif (
+        $errors[] = "Invalid report type.";
+        $type = "lost";
+    }
+
+    if (
         $item_name === "" || $description === "" ||
         $category === "" || $location === "" || $item_date === ""
     ) {
-        $error = "Please fill in all required fields.";
+        $errors[] = "Please fill in all required fields.";
     } else {
 
-        $page_title = ($type === "lost")
-            ? "Report Lost Item"
-            : "Report Found Item";
+        if ($text_length($item_name) > 150) {
+            $errors[] = "Item name must be 150 characters or fewer.";
+        }
+
+        if ($text_length($category) > 100) {
+            $errors[] = "Category must be 100 characters or fewer.";
+        }
+
+        if ($text_length($location) > 255) {
+            $errors[] = "Location must be 255 characters or fewer.";
+        }
+
+        if ($text_length($description) > 5000) {
+            $errors[] = "Description must be 5000 characters or fewer.";
+        }
+
+        $date = DateTime::createFromFormat("Y-m-d", $item_date);
+
+        if (!$date || $date->format("Y-m-d") !== $item_date) {
+            $errors[] = "Please enter a valid date.";
+        } elseif ($date > new DateTime("today")) {
+            $errors[] = "The date cannot be in the future.";
+        }
+    }
+
+    if (count($errors) > 0) {
+        $error = implode("\n", $errors);
+    } else {
 
         $image_path = null;
 
@@ -148,6 +185,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
+
+$page_title = ($type === "lost")
+    ? "Report Lost Item"
+    : "Report Found Item";
 ?>
 
 <!DOCTYPE html>
@@ -173,7 +214,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <?php if ($error !== ""): ?>
         <p class="error">
-            <?php echo htmlspecialchars($error); ?>
+            <?php echo nl2br(htmlspecialchars($error)); ?>
         </p>
     <?php endif; ?>
 
