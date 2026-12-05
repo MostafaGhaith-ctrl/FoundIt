@@ -1,0 +1,25 @@
+# Never execute anything inside uploads/.
+# Item photos are served as plain files; script files are refused.
+
+# Turn off the PHP engine for this folder when PHP runs as an Apache module.
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php5.c>
+    php_flag engine off
+</IfModule>
+
+# Stop handlers and types from treating these extensions as scripts.
+RemoveHandler .php .phtml .php3 .php4 .php5 .php6 .php7 .php8 .phps .pht .cgi .pl .py .sh
+RemoveType .php .phtml .php3 .php4 .php5 .php6 .php7 .php8 .phps .pht .cgi .pl .py .sh
+
+# No CGI execution and no folder listings.
+Options -ExecCGI -Indexes
+
+# Refuse script files outright, whatever the handler setup.
+<FilesMatch "\.(php|phtml|php[3-8]|phps|pht|cgi|pl|py|sh)(\.|$)">
+    Require all denied
+</FilesMatch>
