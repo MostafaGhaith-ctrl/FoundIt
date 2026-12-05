@@ -1,60 +1,106 @@
-
 # FoundIt Campus
 
-FoundIt Campus is a web-based Lost and Found Management System designed to help university students report, find, and claim lost belongings on campus.
+FoundIt Campus is a web-based lost and found system for a university campus. Students register, report items they lost or found, browse what other students have reported, and claim an item that belongs to them. An admin area lets staff see totals, the latest reports and the list of accounts.
 
 ## Features
 
-- User registration and login
-- Report lost and found items
-- Browse and search reported items
-- Submit and manage claims
-- Notifications
-- AI-powered item matching using Groq
-- Admin dashboard and management
+- Registration and login with sessions and hashed passwords
+- Report a lost or found item, with an optional photo (JPG, PNG or WEBP)
+- Browse reported items and filter by lost or found
+- Claim an item; the student who reported it approves or rejects the claim
+- Notifications for new claims, claim decisions and AI matches
+- AI matching of lost and found items through the Groq API
+- Admin dashboard: totals, latest reports, and a list of registered users
 
 ## Technologies
 
-- PHP
-- MySQL
-- HTML
-- CSS
-- JavaScript
-- Groq API
+- PHP, no framework
+- MySQL / MariaDB
+- HTML and CSS
+- Groq API for AI matching
 
 ## Requirements
 
-- XAMPP
-- PHP
-- MySQL
-- Web browser
-- Groq API key for AI matching
+- XAMPP with Apache, PHP and MySQL
+- A Groq API key, only if you want AI matching
 
-## Installation
+## Running it on XAMPP
 
-1. Clone or download this repository.
-2. Place the project folder inside the XAMPP `htdocs` directory.
-3. Start Apache and MySQL from XAMPP.
-4. Create a MySQL database named `foundit_campus_db`.
-5. Import the provided database SQL file.
-6. Configure your local database connection.
-7. Configure your Groq API key locally.
-8. Open the project in your browser:
+1. Clone the repository into the XAMPP web root so that the folder is named `foundit`:
 
-   http://localhost/foundit/
+   ```
+   C:\xampp\htdocs\foundit
+   ```
 
-## Security
+   The admin pages link to `/foundit/...`, so the folder name matters.
 
-Never upload API keys, passwords, private configuration files, or personal user data to GitHub.
+2. Start Apache and MySQL from the XAMPP control panel.
+
+3. Import the database. In phpMyAdmin choose Import and select `foundit_campus_schema.sql`. It creates the database `foundit_campus_db` and the five tables: `users`, `items`, `claims`, `notifications`, `ai_matches`.
+
+4. Check the connection settings in `config/database.php`. The defaults are host `localhost`, user `root`, empty password, database `foundit_campus_db`.
+
+5. Optional, for AI matching: create `D:\xampp\private\groq_secret.php` with this content:
+
+   ```php
+   <?php return "YOUR_GROQ_API_KEY";
+   ```
+
+   `ai/run_matching.php` and `ai/test_groq.php` load the key from that exact path.
+
+6. Open <http://localhost/foundit/> and register an account.
+
+7. To use the admin area, set `users.role` to `admin` for your account in phpMyAdmin. New accounts are created with the role `user`.
+
+To check the database connection on its own, open <http://localhost/foundit/config/test_db.php>. It prints whether the connection works.
+
+Uploaded photos are saved in `uploads/items/`. The folder is part of the repository and has to stay writable by Apache.
 
 ## Project Structure
 
-- `admin/` - Admin pages
-- `ai/` - AI matching functionality
-- `auth/` - Authentication pages
-- `config/` - Database configuration
-- `user/` - User pages
-- `assets/` - Static assets
-- `uploads/` - Uploaded item images
-- `dashboard.php` - Main dashboard
-- `index.php` - Home page
+```
+foundit/
+├── index.php                  Home page: login and register
+├── dashboard.php              Dashboard after login
+├── foundit_campus_schema.sql  Database schema
+├── assets/
+│   └── css/
+│       └── style.css          The single stylesheet for every page
+├── auth/
+│   ├── login.php
+│   ├── register.php
+│   └── logout.php
+├── admin/
+│   ├── index.php              Admin dashboard: totals and latest reports
+│   └── users.php              List of registered accounts
+├── user/
+│   ├── items.php              Browse and filter reported items
+│   ├── add_item.php           Report a lost or found item
+│   ├── claim.php              Claim an item
+│   ├── manage_claims.php      Approve or reject claims on your items
+│   ├── my_claims.php          Claims you have made
+│   └── notifications.php      Your notifications
+├── ai/
+│   ├── matches.php            List of AI matches
+│   ├── match_items.php        Run the matching for one pair
+│   ├── run_matching.php       Groq API call and match storage
+│   └── test_groq.php          Small check that the Groq key works
+├── config/
+│   ├── database.php           MySQL connection
+│   └── test_db.php            Connection check page
+├── docs/                      Diagrams (PDF)
+└── uploads/
+    └── items/                 Uploaded item photos
+```
+
+## Styling
+
+All styling lives in `assets/css/style.css`. Every page links that one file and carries no style block of its own.
+
+Each page scopes its layout with one class on the `<body>` tag, for example `<body class="page-items">` or `<body class="page-login">`, and the stylesheet has a matching section for each. That keeps one page's rules from reaching another page that uses the same class names.
+
+The palette is the same everywhere: page background `#f1f5f9`, primary blue `#2563eb`, muted text `#64748b`, body text `#1e293b`.
+
+## Security
+
+Never commit API keys, passwords or private configuration files. `groq_secret.php`, `.env` files and the local test files are listed in `.gitignore`.
