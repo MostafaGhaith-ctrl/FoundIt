@@ -50,44 +50,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <title>AI Matching - FoundIt Campus</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            padding: 40px;
-        }
-
-        .container {
-            max-width: 650px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-        }
-
-        button {
-            background: #2563eb;
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .message {
-            color: green;
-            margin: 20px 0;
-        }
-
-        .error {
-            color: #c62828;
-            margin: 20px 0;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
-<body>
+<body class="page-match-items">
 
 <div class="container">
 

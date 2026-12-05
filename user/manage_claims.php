@@ -148,83 +148,10 @@ $result = $stmt->get_result();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Claims - FoundIt Campus</title>
 
-    <style>
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #243047;
-        }
-
-        header {
-            background: #2457a7;
-            color: white;
-            padding: 20px 7%;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-            margin-right: 18px;
-        }
-
-        .container {
-            max-width: 950px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .claim {
-            background: white;
-            padding: 22px;
-            margin-bottom: 18px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.05);
-        }
-
-        .actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        button {
-            padding: 11px 20px;
-            border: 0;
-            border-radius: 6px;
-            color: white;
-            cursor: pointer;
-        }
-
-        .approve { background: #198754; }
-        .reject { background: #c0392b; }
-
-        .empty, .success, .error {
-            padding: 18px;
-            border-radius: 8px;
-            background: white;
-            margin-bottom: 18px;
-        }
-
-        .success {
-            background: #e3f8e9;
-            color: #176b32;
-        }
-
-        .error {
-            background: #ffe9e9;
-            color: #a32121;
-        }
-
-        @media (max-width: 500px) {
-            .actions { flex-direction: column; }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
-<body>
+<body class="page-manage-claims">
 
 <header>
     <h2>FoundIt Campus</h2>

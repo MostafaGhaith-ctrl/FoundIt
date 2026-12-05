@@ -38,75 +38,10 @@ $result = $stmt->get_result();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Claims - FoundIt Campus</title>
 
-    <style>
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #243047;
-        }
-
-        header {
-            background: #2457a7;
-            color: white;
-            padding: 20px 7%;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-            margin-right: 18px;
-        }
-
-        .container {
-            max-width: 950px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .claim {
-            background: white;
-            padding: 22px;
-            margin-bottom: 18px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.05);
-        }
-
-        .status {
-            display: inline-block;
-            padding: 7px 12px;
-            border-radius: 6px;
-            background: #e8efff;
-            color: #2457a7;
-            font-weight: bold;
-        }
-
-        .approved {
-            background: #e3f8e9;
-            color: #176b32;
-        }
-
-        .rejected {
-            background: #ffe9e9;
-            color: #a32121;
-        }
-
-        .empty, .success {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
-
-        .success {
-            background: #e3f8e9;
-            color: #176b32;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
-<body>
+<body class="page-my-claims">
 
 <header>
     <h2>FoundIt Campus</h2>

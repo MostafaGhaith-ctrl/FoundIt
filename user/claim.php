@@ -101,50 +101,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Claim Item - FoundIt Campus</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            margin: 0;
-            color: #243047;
-        }
-        .container {
-            max-width: 600px;
-            margin: 50px auto;
-            padding: 28px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px rgba(0,0,0,.07);
-        }
-        textarea {
-            width: 100%;
-            min-height: 140px;
-            padding: 12px;
-            border: 1px solid #ccd4e0;
-            border-radius: 7px;
-            font: inherit;
-        }
-        button {
-            width: 100%;
-            margin-top: 18px;
-            padding: 13px;
-            background: #2457a7;
-            color: white;
-            border: 0;
-            border-radius: 7px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        .error {
-            background: #ffe9e9;
-            color: #a32121;
-            padding: 12px;
-            border-radius: 7px;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
-<body>
+<body class="page-claim">
 <div class="container">
     <a href="items.php">← Back to items</a>
 

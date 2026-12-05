@@ -19,101 +19,10 @@ $role = $_SESSION["role"] ?? "user";
 
     <title>Dashboard | FoundIt Campus</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-        }
-
-        header {
-            background: #ffffff;
-            padding: 20px 7%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        .logo {
-            color: #2563eb;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .logout {
-            color: #dc2626;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .container {
-            width: 86%;
-            max-width: 1100px;
-            margin: 40px auto;
-        }
-
-        .welcome {
-            margin-bottom: 30px;
-        }
-
-        .welcome h1 {
-            margin-bottom: 10px;
-        }
-
-        .welcome p {
-            color: #64748b;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
-        }
-
-        .card h2 {
-            color: #2563eb;
-            font-size: 20px;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #64748b;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .card a {
-            display: inline-block;
-            background: #2563eb;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 7px;
-            text-decoration: none;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #64748b;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
-<body>
+<body class="page-dashboard">
 
 <header>
     <div class="logo">FoundIt Campus</div>

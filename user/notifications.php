@@ -71,87 +71,10 @@ $stmt->close();
 
     <title>Notifications - FoundIt Campus</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #243047;
-        }
-
-        header {
-            background: #2457a7;
-            color: white;
-            padding: 20px 7%;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-            margin-right: 18px;
-        }
-
-        .container {
-            max-width: 850px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .notification {
-            background: white;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 10px;
-            border-left: 5px solid #ccd4e0;
-            box-shadow: 0 3px 12px rgba(0,0,0,.05);
-        }
-
-        .unread {
-            border-left-color: #2457a7;
-            background: #f8faff;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 5px 10px;
-            border-radius: 5px;
-            background: #e8efff;
-            color: #2457a7;
-            font-size: 13px;
-        }
-
-        button {
-            padding: 9px 14px;
-            background: #2457a7;
-            color: white;
-            border: 0;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .empty, .error {
-            background: white;
-            padding: 22px;
-            border-radius: 10px;
-        }
-
-        .error {
-            color: #a32121;
-            background: #ffe9e9;
-        }
-
-        .date {
-            color: #777;
-            font-size: 13px;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
-<body>
+<body class="page-notifications">
 
 <header>
     <h2>FoundIt Campus</h2>

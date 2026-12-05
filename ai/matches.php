@@ -53,75 +53,10 @@ $result = $stmt->get_result();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>AI Matches - FoundIt Campus</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 30px;
-            color: #222;
-        }
-
-        .container {
-            max-width: 950px;
-            margin: auto;
-        }
-
-        .match-card {
-            background: white;
-            padding: 24px;
-            margin: 20px 0;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-        }
-
-        .items {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .item {
-            background: #f8fafc;
-            padding: 16px;
-            border-radius: 9px;
-        }
-
-        .score {
-            color: #16834a;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .explanation {
-            background: #eef6ff;
-            padding: 14px;
-            border-radius: 8px;
-            margin-top: 18px;
-        }
-
-        .empty {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
-
-        .back {
-            display: inline-block;
-            margin: 15px 0;
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        @media (max-width: 600px) {
-            .items {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
-<body>
+<body class="page-matches">
 
 <div class="container">
 

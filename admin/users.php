@@ -31,81 +31,10 @@ $result = $stmt->get_result();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Users - FoundIt Campus</title>
 
-    <style>
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #243047;
-        }
-
-        header {
-            background: #172b4d;
-            color: white;
-            padding: 20px 7%;
-        }
-
-        header a {
-            color: white;
-            text-decoration: none;
-            margin-right: 20px;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 35px auto;
-            padding: 0 20px;
-        }
-
-        .table-box {
-            background: white;
-            padding: 22px;
-            border-radius: 10px;
-            overflow-x: auto;
-            box-shadow: 0 3px 12px rgba(0,0,0,.05);
-        }
-
-        table {
-            width: 100%;
-            min-width: 650px;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 14px;
-            text-align: left;
-            border-bottom: 1px solid #e5e9f0;
-        }
-
-        th {
-            background: #f3f6fb;
-        }
-
-        .role {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 5px;
-            background: #e8efff;
-            color: #2457a7;
-            font-weight: bold;
-        }
-
-        .admin {
-            background: #f0e8ff;
-            color: #7138a8;
-        }
-
-        .empty {
-            padding: 20px;
-            background: white;
-            border-radius: 10px;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
-<body>
+<body class="page-admin-users">
 
 <header>
     <h2>FoundIt Campus | Admin</h2>

@@ -158,78 +158,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <title><?php echo htmlspecialchars($page_title); ?> - FoundIt Campus</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #243047;
-        }
-
-        .container {
-            max-width: 650px;
-            margin: 45px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 5px 22px rgba(0,0,0,.07);
-        }
-
-        h1 {
-            color: #2457a7;
-            margin-top: 0;
-        }
-
-        label {
-            display: block;
-            margin: 17px 0 7px;
-            font-weight: bold;
-        }
-
-        input, textarea, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccd4e0;
-            border-radius: 7px;
-            font-size: 15px;
-        }
-
-        textarea {
-            min-height: 110px;
-            resize: vertical;
-        }
-
-        button {
-            margin-top: 22px;
-            width: 100%;
-            padding: 14px;
-            border: 0;
-            border-radius: 7px;
-            background: #2457a7;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .error {
-            background: #ffe9e9;
-            color: #a32121;
-            padding: 12px;
-            border-radius: 7px;
-        }
-
-        .back {
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
-<body>
+<body class="page-add-item">
 
 <div class="container">
 

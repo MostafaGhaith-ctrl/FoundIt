@@ -1,0 +1,798 @@
+/* =========================================================
+   FoundIt Campus - shared stylesheet
+   The single source of truth for styling in this project.
+   Every page links this file; no page carries its own CSS.
+
+   Palette
+     page background  #f1f5f9
+     primary          #2563eb
+     muted text       #64748b
+     body text        #1e293b
+     borders          #cbd5e1 / #e2e8f0
+
+   Page layout is scoped with one class on <body>:
+     page-home           index.php
+     page-login          auth/login.php
+     page-register       auth/register.php
+     page-dashboard      dashboard.php
+     page-admin          admin/index.php
+     page-admin-users    admin/users.php
+     page-items          user/items.php
+     page-add-item       user/add_item.php
+     page-claim          user/claim.php
+     page-manage-claims  user/manage_claims.php
+     page-my-claims      user/my_claims.php
+     page-notifications  user/notifications.php
+     page-matches        ai/matches.php
+     page-match-items    ai/match_items.php
+   ========================================================= */
+
+/* ================= Base ================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* ================= Shared components ================= */
+
+/* Alerts */
+.error,
+.success,
+.errors {
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 18px;
+}
+
+.error,
+.errors {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.errors {
+    padding: 12px 30px;
+}
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Empty state */
+.empty {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* Back link */
+.back {
+    display: inline-block;
+    margin: 15px 0;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* Form controls */
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+button {
+    background: #2563eb;
+    color: #ffffff;
+    border: 0;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* ================= Auth pages (home, login, register) ================= */
+
+body.page-home,
+body.page-login,
+body.page-register {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+body.page-home .container,
+body.page-login .container,
+body.page-register .container {
+    background: #ffffff;
+    width: 100%;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+body.page-home .container,
+body.page-login .container {
+    max-width: 420px;
+}
+
+body.page-register .container {
+    max-width: 450px;
+}
+
+body.page-home h1,
+body.page-login h1,
+body.page-register h1 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+body.page-home .subtitle,
+body.page-login .subtitle,
+body.page-register .subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+body.page-home .btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    background: #2563eb;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+body.page-home .btn.secondary {
+    background: #ffffff;
+    color: #2563eb;
+    border: 1px solid #2563eb;
+    margin-bottom: 0;
+}
+
+body.page-login input,
+body.page-register input {
+    margin-bottom: 18px;
+}
+
+body.page-login button,
+body.page-register button {
+    width: 100%;
+    padding: 13px;
+}
+
+body.page-login .footer,
+body.page-register .footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* ================= Dashboard ================= */
+
+body.page-dashboard {
+    margin: 0;
+}
+
+body.page-dashboard * {
+    margin: 0;
+    padding: 0;
+}
+
+body.page-dashboard header {
+    background: #ffffff;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+body.page-dashboard .logo {
+    color: #2563eb;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+body.page-dashboard .logout {
+    color: #dc2626;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+body.page-dashboard .container {
+    width: 86%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+body.page-dashboard .welcome {
+    margin-bottom: 30px;
+}
+
+body.page-dashboard .welcome h1 {
+    margin-bottom: 10px;
+}
+
+body.page-dashboard .welcome p {
+    color: #64748b;
+}
+
+body.page-dashboard .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+body.page-dashboard .card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+body.page-dashboard .card h2 {
+    color: #2563eb;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+body.page-dashboard .card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+body.page-dashboard .card a {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+body.page-dashboard footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+/* ================= Shared coloured header (app pages) ================= */
+
+body.page-admin header,
+body.page-admin-users header,
+body.page-items header,
+body.page-manage-claims header,
+body.page-my-claims header,
+body.page-notifications header {
+    background: #2563eb;
+    color: #ffffff;
+    padding: 20px 7%;
+}
+
+body.page-admin-users header a,
+body.page-items header a,
+body.page-manage-claims header a,
+body.page-my-claims header a,
+body.page-notifications header a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-right: 18px;
+}
+
+/* ================= Admin dashboard ================= */
+
+body.page-admin {
+    margin: 0;
+}
+
+body.page-admin header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+body.page-admin header h2 {
+    margin: 0;
+    font-size: 23px;
+}
+
+body.page-admin header h2 span {
+    color: #bfdbfe;
+    font-size: 15px;
+    margin-left: 8px;
+}
+
+body.page-admin header nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+body.page-admin header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    transition: background 0.2s;
+}
+
+body.page-admin header nav a:hover {
+    background: #1d4ed8;
+}
+
+body.page-admin header nav a.logout {
+    background: #dc2626;
+}
+
+body.page-admin header nav a.logout:hover {
+    background: #b91c1c;
+}
+
+body.page-admin header nav a.back-btn {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+body.page-admin header nav a.back-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+body.page-admin .container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+body.page-admin .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+body.page-admin .stat {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.page-admin .stat p {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0;
+}
+
+body.page-admin .stat h2 {
+    color: #2563eb;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+body.page-admin .table-box {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 30px;
+    overflow-x: auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+body.page-admin .type {
+    font-weight: bold;
+    color: #2563eb;
+}
+
+/* ================= Admin users ================= */
+
+body.page-admin-users {
+    margin: 0;
+}
+
+body.page-admin-users .container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+body.page-admin-users .table-box {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.page-admin-users .role {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #dbeafe;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+body.page-admin-users .admin {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+/* Tables (admin pages) */
+body.page-admin table,
+body.page-admin-users table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+body.page-admin th,
+body.page-admin td,
+body.page-admin-users th,
+body.page-admin-users td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+body.page-admin th,
+body.page-admin-users th {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* ================= Items list ================= */
+
+body.page-items {
+    margin: 0;
+}
+
+body.page-items .container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+body.page-items .filters {
+    margin: 20px 0;
+}
+
+body.page-items .filters a {
+    display: inline-block;
+    padding: 10px 18px;
+    margin: 5px;
+    background: #ffffff;
+    color: #2563eb;
+    text-decoration: none;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+}
+
+body.page-items .filters a.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+body.page-items .items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+body.page-items .item {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+body.page-items .item img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+body.page-items .item-content {
+    padding: 18px;
+}
+
+body.page-items .item p {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+body.page-items .tag {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+body.page-items .empty {
+    text-align: center;
+}
+
+/* ================= Narrow form cards (add item, claim, match items) ================= */
+
+body.page-add-item,
+body.page-claim,
+body.page-match-items {
+    margin: 0;
+}
+
+body.page-add-item .container,
+body.page-claim .container,
+body.page-match-items .container {
+    background: #ffffff;
+    margin: 45px auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.07);
+}
+
+body.page-add-item .container,
+body.page-match-items .container {
+    max-width: 650px;
+}
+
+body.page-claim .container {
+    max-width: 600px;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+}
+
+body.page-add-item h1 {
+    color: #2563eb;
+    margin-top: 0;
+}
+
+body.page-add-item label {
+    margin-top: 17px;
+}
+
+body.page-add-item button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+}
+
+body.page-claim textarea {
+    min-height: 140px;
+}
+
+body.page-claim button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+}
+
+body.page-match-items button {
+    padding: 12px 22px;
+}
+
+body.page-match-items .message {
+    color: #16a34a;
+    margin: 20px 0;
+}
+
+/* ================= Manage claims / my claims ================= */
+
+body.page-manage-claims,
+body.page-my-claims {
+    margin: 0;
+}
+
+body.page-manage-claims .container,
+body.page-my-claims .container {
+    max-width: 950px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+body.page-manage-claims .claim,
+body.page-my-claims .claim {
+    background: #ffffff;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.page-manage-claims .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+body.page-manage-claims button {
+    padding: 11px 20px;
+    border-radius: 6px;
+}
+
+body.page-manage-claims .approve {
+    background: #16a34a;
+}
+
+body.page-manage-claims .reject {
+    background: #dc2626;
+}
+
+body.page-my-claims .status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: #dbeafe;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+body.page-my-claims .approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+body.page-my-claims .rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+@media (max-width: 500px) {
+    body.page-manage-claims .actions {
+        flex-direction: column;
+    }
+}
+
+/* ================= Notifications ================= */
+
+body.page-notifications {
+    margin: 0;
+}
+
+body.page-notifications .container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+body.page-notifications .notification {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #cbd5e1;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.page-notifications .unread {
+    border-left-color: #2563eb;
+    background: #f8faff;
+}
+
+body.page-notifications .badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #dbeafe;
+    color: #2563eb;
+    font-size: 13px;
+}
+
+body.page-notifications button {
+    padding: 9px 14px;
+    border-radius: 6px;
+}
+
+body.page-notifications .date {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* ================= AI matches ================= */
+
+body.page-matches {
+    margin: 0;
+    padding: 30px;
+}
+
+body.page-matches .container {
+    max-width: 950px;
+    margin: auto;
+}
+
+body.page-matches .match-card {
+    background: #ffffff;
+    padding: 24px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+body.page-matches .items {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+body.page-matches .item {
+    background: #f8fafc;
+    padding: 16px;
+    border-radius: 9px;
+}
+
+body.page-matches .score {
+    color: #16a34a;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+body.page-matches .explanation {
+    background: #eff6ff;
+    padding: 14px;
+    border-radius: 8px;
+    margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+    body.page-matches .items {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= Small screens ================= */
+
+@media (max-width: 650px) {
+    body.page-admin header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body.page-admin header nav {
+        gap: 8px;
+    }
+
+    body.page-admin .container {
+        padding: 0 15px;
+    }
+}
